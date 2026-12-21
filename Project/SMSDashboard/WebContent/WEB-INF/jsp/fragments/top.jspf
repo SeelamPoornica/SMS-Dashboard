@@ -1,0 +1,30 @@
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><c:out value="${pageTitle}"/> | SMS Dashboard</title>
+<link rel="icon" href="${ctx}/images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${ctx}/css/style.css">
+<script src="${ctx}/js/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="${ctx}/dashboard"><img src="${ctx}/images/logo.svg" alt="" width="24" height="24"> SMS Dashboard</a>
+  <nav>
+    <a class="${activeNav == 'dashboard' ? 'active' : ''}" href="${ctx}/dashboard">Dashboard</a>
+    <a class="${activeNav == 'compose' ? 'active' : ''}" href="${ctx}/compose">Compose</a>
+    <c:if test="${sessionScope.user.admin}">
+      <a class="${activeNav == 'templates' ? 'active' : ''}" href="${ctx}/templates">Templates</a>
+      <a class="${activeNav == 'users' ? 'active' : ''}" href="${ctx}/users">Users</a>
+    </c:if>
+  </nav>
+  <div class="userbox">
+    <span><c:out value="${sessionScope.user.username}"/> <small class="role"><c:out value="${sessionScope.user.application}"/></small></span>
+    <form method="post" action="${ctx}/logout" class="logout-form"><input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>"><button class="btn ghost sm" type="submit">Logout</button></form>
+  </div>
+</header>
+<main class="container">
+<c:if test="${not empty flash}"><div class="alert ok" data-autohide><c:out value="${flash}"/></div></c:if>
+<c:if test="${not empty flashError}"><div class="alert err"><c:out value="${flashError}"/></div></c:if>
